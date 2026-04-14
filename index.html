@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Databricks ML Associate — Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #ff4d4d;
+    --accent2: #00c6ff;
+    --accent3: #7c3aed;
+    --accent4: #10b981;
+    --accent5: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --code-bg: #0d1525;
+    --code-border: #1e3a5f;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f1e35 50%, #0a0e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute;
+    top:-60px; right:-60px;
+    width:400px; height:400px;
+    background: radial-gradient(circle, rgba(0,198,255,0.07) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero::after {
+    content:'';
+    position:absolute;
+    bottom:-80px; left:30%;
+    width:300px; height:300px;
+    background: radial-gradient(circle, rgba(255,77,77,0.06) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .hero-badge {
+    display:inline-block;
+    background: rgba(255,77,77,0.12);
+    border: 1px solid rgba(255,77,77,0.3);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.1;
+    background: linear-gradient(135deg, #ffffff 0%, #00c6ff 60%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+  }
+  .hero p {
+    color: var(--text-dim);
+    font-size: 16px;
+    max-width: 600px;
+  }
+  .section-count {
+    display:flex; gap:16px; margin-top:28px; flex-wrap:wrap;
+  }
+  .count-chip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .count-chip span { color: var(--accent2); font-weight: 700; }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 16px 20px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-btn:hover { color: var(--text); }
+  .nav-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  /* CONTENT */
+  .content { padding: 0 40px 60px; max-width: 1100px; margin: 0 auto; }
+  .section-panel { display: none; padding-top: 40px; }
+  .section-panel.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .section-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 36px;
+    font-size: 14px;
+  }
+
+  /* TOPIC CARD */
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .topic-card:hover { border-color: #2a3f5f; }
+  .topic-header {
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .topic-header:hover { background: rgba(255,255,255,0.02); }
+  .topic-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(255,77,77,0.1);
+    border: 1px solid rgba(255,77,77,0.2);
+    padding: 2px 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .topic-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    flex: 1;
+  }
+  .toggle-icon {
+    color: var(--text-muted);
+    font-size: 18px;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .topic-card.open .toggle-icon { transform: rotate(180deg); }
+
+  .topic-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+  }
+  .topic-card.open .topic-body { display: block; }
+
+  /* INNER SECTIONS */
+  .explain-block, .scenario-block, .problem-block {
+    margin-top: 20px;
+  }
+  .block-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .explain-block .block-label { background: rgba(0,198,255,0.12); color: var(--accent2); border: 1px solid rgba(0,198,255,0.2); }
+  .scenario-block .block-label { background: rgba(16,185,129,0.12); color: var(--accent4); border: 1px solid rgba(16,185,129,0.2); }
+  .problem-block .block-label { background: rgba(245,158,11,0.12); color: var(--accent5); border: 1px solid rgba(245,158,11,0.2); }
+
+  .explain-block p, .scenario-block p, .problem-block p {
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  /* KEY POINTS */
+  .keypoints {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .keypoint {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .keypoint::before {
+    content: '→';
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* CODE */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .kw { color: #7c3aed; }
+  .fn { color: #00c6ff; }
+  .st { color: #10b981; }
+  .cm { color: #3d5475; font-style: italic; }
+  .nm { color: #f59e0b; }
+  .op { color: #e879f9; }
+
+  /* COMPARISON TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    font-size: 13px;
+  }
+  th {
+    background: var(--surface2);
+    color: var(--accent2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tr:nth-child(even) td { background: rgba(255,255,255,0.015); }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(124,58,237,0.08);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+  }
+  .callout strong { color: #a78bfa; }
+
+  .callout-green {
+    background: rgba(16,185,129,0.08);
+    border-left: 3px solid var(--accent4);
+  }
+  .callout-green strong { color: var(--accent4); }
+
+  .callout-yellow {
+    background: rgba(245,158,11,0.08);
+    border-left: 3px solid var(--accent5);
+  }
+  .callout-yellow strong { color: var(--accent5); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* FORMULA */
+  .formula {
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #e879f9;
+    margin-top: 10px;
+    display: inline-block;
+  }
+
+  /* PROGRESS BAR INDICATOR */
+  .progress-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--accent2) 50%, var(--accent3) 100%);
+    margin-bottom: 0;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--surface); }
+  ::-webkit-scrollbar-thumb { background: #2a3f5f; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="progress-bar"></div>
+
+<div class="hero">
+  <div class="hero-badge">Databricks ML Associate · Exam Prep</div>
+  <h1>Complete ML Study Guide</h1>
+  <p>All 4 exam sections with detailed explanations, real-world scenarios, and practical code examples tailored to the Databricks + Snowflake + PySpark ecosystem.</p>
+  <div class="section-count">
+    <div class="count-chip">Section 1 — <span>Databricks ML</span></div>
+    <div class="count-chip">Section 2 — <span>Data Processing</span></div>
+    <div class="count-chip">Section 3 — <span>Model Development</span></div>
+    <div class="count-chip">Section 4 — <span>Model Deployment</span></div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <button class="nav-btn active" onclick="showSection('s1', this)">§1 Databricks ML</button>
+  <button class="nav-btn" onclick="showSection('s2', this)">§2 Data Processing</button>
+  <button class="nav-btn" onclick="showSection('s3', this)">§3 Model Development</button>
+  <button class="nav-btn" onclick="showSection('s4', this)">§4 Model Deployment</button>
+</nav>
+
+<div class="content">
+
+<!-- ===================== SECTION 1 ===================== -->
+<div id="s1" class="section-panel active">
+  <div class="section-title">Section 1: Databricks Machine Learning</div>
+  <div class="section-subtitle">MLOps, AutoML, Feature Store, MLflow, Unity Catalog Registry</div>
+
+  <!-- 1.1 -->
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">1.1</span>
+      <span class="topic-title">MLOps Best Practices Strategy</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <p>MLOps (Machine Learning Operations) bridges the gap between ML development and production operations. A good MLOps strategy ensures models are reproducible, scalable, monitored, and can be iterated on quickly.</p>
+        <div class="keypoints">
+          <div class="keypoint"><strong>Version everything</strong> — code (Git), data (Delta versioning / Time Travel), models (MLflow Model Registry), and configurations (YAML/configs in Git).</div>
+          <div class="keypoint"><strong>Automated pipelines</strong> — CI/CD for model training (Databricks Workflows / Jobs), not manual notebook runs.</div>
+          <div class="keypoint"><strong>Experiment tracking</strong> — All runs logged in MLflow with metrics, params, and artifacts. Never lose a result.</div>
+          <div class="keypoint"><strong>Model validation gates</strong> — Challenger vs. Champion logic. A model is promoted only when it beats the current champion on defined metrics.</div>
+          <div class="keypoint"><strong>Monitoring & drift detection</strong> — Track data drift (feature distribution shift) and concept drift (label distribution shift) post-deployment.</div>
+          <div class="keypoint"><strong>Reproducibility</strong> — Pin library versions (requirements.txt / conda.yaml in MLflow), fix random seeds, use managed ML runtimes.</div>
+          <div class="keypoint"><strong>Separation of concerns</strong> — Dev / Staging / Prod environments with Unity Catalog as the governance layer.</div>
+        </div>
+      </div>
+      <div class="scenario-block">
+        <div class="block-label">Real-World Scenario</div>
+        <p>At Humana, your Call Simulator pipeline trains a model weekly. Without MLOps: a new data scientist reruns a notebook manually, accidentally uses old hyperparameters, and the model degrades silently in production. With MLOps: training is a Databricks Job triggered on schedule, every run is logged in MLflow, a validation step compares the new model to the champion, and Slack/email alerts fire on drift.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.2 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">1.2</span>
+      <span class="topic-title">Advantages of ML Runtimes</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <p>Databricks ML Runtime is a variant of Databricks Runtime pre-loaded with popular ML libraries, GPU support, and optimized configurations. It removes the environment setup problem.</p>
+        <table>
+          <tr><th>Advantage</th><th>Detail</th></tr>
+          <tr><td>Pre-installed libraries</td><td>scikit-learn, XGBoost, TensorFlow, PyTorch, MLflow, Spark ML — zero pip install overhead.</td></tr>
+          <tr><td>Optimized GPU support</td><td>CUDA, cuDNN pre-configured for deep learning workloads.</td></tr>
+          <tr><td>MLflow auto-logging</td><td>mlflow.autolog() works out-of-the-box — params and metrics captured automatically.</td></tr>
+          <tr><td>Reproducibility</td><td>Runtime version pins all library versions, ensuring consistent results across team members.</td></tr>
+          <tr><td>Petastorm / Delta integration</td><td>Efficient data loading from Delta Lake into PyTorch/TensorFlow training loops.</td></tr>
+        </table>
+      </div>
+      <div class="scenario-block">
+        <div class="block-label">Scenario</div>
+        <p>Without ML Runtime, a junior data scientist on your team installs xgboost 1.7 while you use 2.0. Models produce different results. With ML Runtime 14.3 ML, both use the same pinned version — no "works on my machine" issues.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">1.3 / 1.4</span>
+      <span class="topic-title">AutoML — Model/Feature Selection & Advantages</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <p>Databricks AutoML automatically runs a sweep of algorithms and preprocessing steps, logs every trial in MLflow, and generates Python notebooks you can inspect and customize.</p>
+        <div class="keypoints">
+          <div class="keypoint"><strong>Feature selection:</strong> AutoML automatically evaluates feature importance and removes low-variance or highly correlated features for you.</div>
+          <div class="keypoint"><strong>Algorithm sweep:</strong> Tries multiple algorithms (LightGBM, XGBoost, Random Forest, linear models) and picks the best via cross-validation.</div>
+          <div class="keypoint"><strong>Hyperparameter tuning:</strong> Uses Hyperopt internally to search hyperparameter space across trials.</div>
+          <div class="keypoint"><strong>Data exploration notebook:</strong> Automatically generates an EDA notebook with missing value analysis, feature correlations, and class balance checks.</div>
+          <div class="keypoint"><strong>Transparent output:</strong> Every trial is a runnable notebook — no black box. You can take the best trial's notebook and extend it.</div>
+        </div>
+      </div>
+      <div class="scenario-block">
+        <div class="block-label">Scenario</div>
+        <p>You have a churn prediction dataset with 80 features. Instead of manually testing 5 algorithms, you run AutoML for 30 minutes. It discovers that LightGBM with specific hyperparameters and 42 features (after dropping correlated ones) gives AUC=0.91 — a result that would have taken days manually.</p>
+      </div>
+      <pre><span class="cm"># Triggering AutoML via Python API</span>
+<span class="kw">from</span> databricks <span class="kw">import</span> automl
+
+summary = automl.<span class="fn">classify</span>(
+    dataset=spark_df,
+    target_col=<span class="st">"churned"</span>,
+    primary_metric=<span class="st">"roc_auc"</span>,
+    timeout_minutes=<span class="nm">30</span>,
+    experiment_name=<span class="st">"/Users/sanjay/churn_automl"</span>
+)
+
+<span class="cm"># Get best trial's run ID</span>
+best_run = summary.best_trial.mlflow_run_id
+<span class="fn">print</span>(<span class="fn">f</span><span class="st">"Best run: {best_run}, AUC: {summary.best_trial.metrics['val_roc_auc_score']}"</span>)</pre>
+    </div>
+  </div>
+
+  <!-- 1.4 Feature Store -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">1.5–1.9</span>
+      <span class="topic-title">Feature Store — Unity Catalog vs. Workspace, Create, Write, Train, Score</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Unity Catalog vs Workspace Feature Store</div>
+        <table>
+          <tr><th>Dimension</th><th>Workspace-level</th><th>Unity Catalog (Account-level)</th></tr>
+          <tr><td>Scope</td><td>Single workspace only</td><td>Shared across all workspaces in the account</td></tr>
+          <tr><td>Governance</td><td>Workspace ACLs only</td><td>Fine-grained RBAC, data lineage, audit logs</td></tr>
+          <tr><td>Discovery</td><td>Workspace UI only</td><td>Catalog Explorer — searchable org-wide</td></tr>
+          <tr><td>Feature reuse</td><td>Manual sharing needed</td><td>Any team can find and reuse features</td></tr>
+          <tr><td>Online store</td><td>Supported</td><td>Supported (Cosmos DB, DynamoDB, etc.)</td></tr>
+        </table>
+        <div class="callout"><strong>Key insight:</strong> Unity Catalog Feature Store prevents feature duplication — if the "customer_lifetime_value" feature is already computed, any team can reuse it without recomputing from scratch.</div>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">Code: Create a Feature Store Table (Unity Catalog)</div>
+        <pre><span class="kw">from</span> databricks.feature_engineering <span class="kw">import</span> FeatureEngineeringClient
+
+fe = <span class="fn">FeatureEngineeringClient</span>()
+
+<span class="cm"># Create feature table in Unity Catalog (catalog.schema.table format)</span>
+fe.<span class="fn">create_table</span>(
+    name=<span class="st">"prod_catalog.sales_features.customer_features"</span>,
+    primary_keys=[<span class="st">"customer_id"</span>],
+    timestamp_keys=[<span class="st">"event_date"</span>],   <span class="cm"># optional, for point-in-time</span>
+    schema=features_df.schema,
+    description=<span class="st">"Customer-level features for churn model"</span>
+)</pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">Code: Write Data to Feature Store</div>
+        <pre><span class="cm"># Write (upsert) feature data</span>
+fe.<span class="fn">write_table</span>(
+    name=<span class="st">"prod_catalog.sales_features.customer_features"</span>,
+    df=features_df,
+    mode=<span class="st">"merge"</span>   <span class="cm"># 'merge' = upsert, 'overwrite' = replace</span>
+)</pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">Code: Train a Model with Feature Store</div>
+        <pre><span class="kw">from</span> databricks.feature_engineering <span class="kw">import</span> FeatureLookup
+<span class="kw">import</span> mlflow
+
+feature_lookups = [
+    <span class="fn">FeatureLookup</span>(
+        table_name=<span class="st">"prod_catalog.sales_features.customer_features"</span>,
+        feature_names=[<span class="st">"tenure_days"</span>, <span class="st">"avg_monthly_spend"</span>, <span class="st">"support_tickets"</span>],
+        lookup_key=<span class="st">"customer_id"</span>
+    )
+]
+
+<span class="kw">with</span> mlflow.<span class="fn">start_run</span>():
+    training_set = fe.<span class="fn">create_training_set</span>(
+        df=labels_df,            <span class="cm"># only has customer_id + label</span>
+        feature_lookups=feature_lookups,
+        label=<span class="st">"churned"</span>
+    )
+    training_df = training_set.<span class="fn">load_df</span>()
+    
+    <span class="cm"># Train model</span>
+    model = <span class="fn">train_model</span>(training_df)
+    
+    <span class="cm"># Log model WITH feature store lineage</span>
+    fe.<span class="fn">log_model</span>(
+        model=model,
+        artifact_path=<span class="st">"churn_model"</span>,
+        flavor=mlflow.sklearn,
+        training_set=training_set   <span class="cm"># links model to features</span>
+    )</pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">Code: Score (Batch Inference) with Feature Store</div>
+        <pre><span class="cm"># At inference time: provide only IDs, features auto-fetched</span>
+predictions = fe.<span class="fn">score_batch</span>(
+    model_uri=<span class="st">"models:/prod_catalog.ml_models.churn_model/Production"</span>,
+    df=inference_df,   <span class="cm"># only customer_id column needed</span>
+    result_type=<span class="st">"double"</span>
+)
+<span class="cm"># Feature Store automatically looks up all required features!</span></pre>
+      </div>
+
+      <div class="scenario-block">
+        <div class="block-label">Scenario</div>
+        <p>Problem: You have a churn model and a upsell propensity model both needing "customer tenure" and "avg_monthly_spend". Without Feature Store, two teams independently compute these — inconsistently. With Feature Store, both models use the same <code>customer_features</code> table. When tenure logic changes, you update once; both models automatically use the new data.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.5 Online vs Offline -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">1.10</span>
+      <span class="topic-title">Online vs Offline Feature Tables</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <table>
+          <tr><th>Dimension</th><th>Offline Feature Table</th><th>Online Feature Table</th></tr>
+          <tr><td>Storage</td><td>Delta Lake (ADLS/S3)</td><td>Low-latency store (DynamoDB, Cosmos DB, Redis)</td></tr>
+          <tr><td>Latency</td><td>Seconds to minutes</td><td>Milliseconds (&lt;10ms)</td></tr>
+          <tr><td>Use case</td><td>Batch training, batch scoring</td><td>Real-time inference endpoints</td></tr>
+          <tr><td>Scale</td><td>Petabyte-scale</td><td>Low-latency reads, limited storage</td></tr>
+          <tr><td>Freshness</td><td>Scheduled updates (hourly/daily)</td><td>Near real-time (streaming or triggered sync)</td></tr>
+        </table>
+        <div class="callout-yellow callout"><strong>Exam tip:</strong> Offline = training time. Online = serving time. A model trained with offline features must be scored at runtime with the <em>same features</em> — this is the <em>training-serving skew</em> problem. Feature Store solves it by using the same table definitions.</div>
+      </div>
+      <div class="scenario-block">
+        <div class="block-label">Scenario</div>
+        <p>A fraud detection model needs to score a transaction in 50ms. You can't query Delta Lake at that latency. Solution: Sync the offline feature table to an online store (DynamoDB). At inference, the model endpoint reads from DynamoDB (~5ms), not Delta Lake.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.6 MLflow -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">1.11–1.13</span>
+      <span class="topic-title">MLflow — Best Run, Manual Logging, UI Information</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Identify Best Run via MLflow Client API</div>
+        <pre><span class="kw">from</span> mlflow.tracking <span class="kw">import</span> MlflowClient
+
+client = <span class="fn">MlflowClient</span>()
+
+<span class="cm"># Get all runs in experiment, ordered by AUC descending</span>
+runs = client.<span class="fn">search_runs</span>(
+    experiment_ids=[<span class="st">"123456789"</span>],
+    order_by=[<span class="st">"metrics.val_auc DESC"</span>],
+    max_results=<span class="nm">1</span>
+)
+best_run = runs[<span class="nm">0</span>]
+<span class="fn">print</span>(<span class="fn">f</span><span class="st">"Best Run ID: {best_run.info.run_id}"</span>)
+<span class="fn">print</span>(<span class="fn">f</span><span class="st">"Val AUC: {best_run.data.metrics['val_auc']}"</span>)
+<span class="fn">print</span>(<span class="fn">f</span><span class="st">"Params: {best_run.data.params}"</span>)</pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">Manual Logging</div>
+        <pre><span class="kw">import</span> mlflow
+<span class="kw">import</span> mlflow.sklearn
+
+<span class="kw">with</span> mlflow.<span class="fn">start_run</span>(run_name=<span class="st">"churn_lgbm_v3"</span>):
+    <span class="cm"># Log hyperparameters</span>
+    mlflow.<span class="fn">log_param</span>(<span class="st">"n_estimators"</span>, <span class="nm">300</span>)
+    mlflow.<span class="fn">log_param</span>(<span class="st">"learning_rate"</span>, <span class="nm">0.05</span>)
+    mlflow.<span class="fn">log_param</span>(<span class="st">"max_depth"</span>, <span class="nm">6</span>)
+    
+    <span class="cm"># Log metrics</span>
+    mlflow.<span class="fn">log_metric</span>(<span class="st">"train_auc"</span>, <span class="nm">0.94</span>)
+    mlflow.<span class="fn">log_metric</span>(<span class="st">"val_auc"</span>, <span class="nm">0.91</span>)
+    mlflow.<span class="fn">log_metric</span>(<span class="st">"precision"</span>, <span class="nm">0.87</span>)
+    
+    <span class="cm"># Log artifacts (files, plots, configs)</span>
+    mlflow.<span class="fn">log_artifact</span>(<span class="st">"feature_importance.png"</span>)
+    mlflow.<span class="fn">log_artifact</span>(<span class="st">"confusion_matrix.csv"</span>)
+    
+    <span class="cm"># Log the model itself</span>
+    mlflow.sklearn.<span class="fn">log_model</span>(
+        sk_model=trained_model,
+        artifact_path=<span class="st">"model"</span>,
+        registered_model_name=<span class="st">"prod_catalog.ml.churn_model"</span>
+    )
+    
+    <span class="cm"># Set searchable tags</span>
+    mlflow.<span class="fn">set_tag</span>(<span class="st">"team"</span>, <span class="st">"sales_compliance"</span>)
+    mlflow.<span class="fn">set_tag</span>(<span class="st">"data_version"</span>, <span class="st">"2024-01"</span>)</pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">MLflow UI — What You Can See</div>
+        <div class="keypoints">
+          <div class="keypoint">Experiment list with all runs, their status (RUNNING / FINISHED / FAILED)</div>
+          <div class="keypoint">Logged parameters, metrics, and tags for each run — sortable and filterable</div>
+          <div class="keypoint">Metric history plots (e.g., loss curve per epoch)</div>
+          <div class="keypoint">Artifacts: model files, pickle files, images, HTML reports, conda.yaml, requirements.txt</div>
+          <div class="keypoint">Model Schema: input/output signature (feature names + dtypes)</div>
+          <div class="keypoint">Source code link to the notebook/script that generated the run</div>
+          <div class="keypoint">Run comparison side-by-side across multiple runs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.7 Model Registry -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">1.14–1.17</span>
+      <span class="topic-title">Unity Catalog Registry — Register, Benefits, Promote Challenger to Champion</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Register a Model in Unity Catalog Registry</div>
+        <pre><span class="kw">from</span> mlflow.tracking <span class="kw">import</span> MlflowClient
+
+client = <span class="fn">MlflowClient</span>()
+
+<span class="cm"># Register model from a run into Unity Catalog</span>
+model_version = mlflow.<span class="fn">register_model</span>(
+    model_uri=<span class="fn">f</span><span class="st">"runs:/{run_id}/model"</span>,
+    name=<span class="st">"prod_catalog.ml_models.churn_model"</span>   <span class="cm"># 3-level UC namespace</span>
+)
+<span class="fn">print</span>(<span class="fn">f</span><span class="st">"Registered version: {model_version.version}"</span>)</pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">UC Registry vs Workspace Registry</div>
+        <table>
+          <tr><th>Feature</th><th>Workspace Registry</th><th>Unity Catalog Registry</th></tr>
+          <tr><td>Namespace</td><td>model_name only</td><td>catalog.schema.model_name (3-level)</td></tr>
+          <tr><td>Access control</td><td>Workspace-level ACLs</td><td>Fine-grained column/row/model-level permissions</td></tr>
+          <tr><td>Cross-workspace</td><td>No</td><td>Yes — share across workspaces</td></tr>
+          <tr><td>Lineage</td><td>Limited</td><td>Full data + feature + model lineage</td></tr>
+          <tr><td>Audit logs</td><td>No</td><td>Yes — who accessed what, when</td></tr>
+          <tr><td>Stages</td><td>Staging/Production/Archived</td><td>Aliases (champion, challenger, shadow)</td></tr>
+        </table>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">Promote Challenger to Champion Using Aliases</div>
+        <pre><span class="cm"># Current state: v1 is "champion", v2 is "challenger"</span>
+client.<span class="fn">set_registered_model_alias</span>(
+    name=<span class="st">"prod_catalog.ml_models.churn_model"</span>,
+    alias=<span class="st">"challenger"</span>,
+    version=<span class="st">"2"</span>
+)
+
+<span class="cm"># After validation, promote challenger to champion</span>
+client.<span class="fn">set_registered_model_alias</span>(
+    name=<span class="st">"prod_catalog.ml_models.churn_model"</span>,
+    alias=<span class="st">"champion"</span>,
+    version=<span class="st">"2"</span>
+)
+
+<span class="cm"># Remove old champion alias from v1</span>
+client.<span class="fn">delete_registered_model_alias</span>(
+    name=<span class="st">"prod_catalog.ml_models.churn_model"</span>,
+    alias=<span class="st">"champion"</span>   <span class="cm"># called on old version</span>
+)
+
+<span class="cm"># Serving endpoint always loads "champion" alias — no code change needed!</span>
+model = mlflow.pyfunc.<span class="fn">load_model</span>(
+    <span class="st">"models:/prod_catalog.ml_models.churn_model@champion"</span>
+)</pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">Promote Code vs. Promote Model?</div>
+        <div class="keypoints">
+          <div class="keypoint"><strong>Promote Model</strong> when: model artifact is environment-agnostic, same data/features across envs, quick iteration (alias flip is instant), you want zero-downtime swap.</div>
+          <div class="keypoint"><strong>Promote Code</strong> when: training pipeline itself needs to run in production (live data), model needs to be retrained on prod data, regulatory requirement to retrain in prod, large model that can't be serialized easily.</div>
+        </div>
+        <div class="callout-green callout"><strong>Rule of thumb:</strong> Promote model for serving updates. Promote code for infrastructure or training logic changes.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- END SECTION 1 -->
+
+<!-- ===================== SECTION 2 ===================== -->
+<div id="s2" class="section-panel">
+  <div class="section-title">Section 2: Data Processing</div>
+  <div class="section-subtitle">Statistics, Outliers, Visualisation, Imputation, Encoding, Transformations</div>
+
+  <!-- 2.1 Summary Stats -->
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">2.1</span>
+      <span class="topic-title">Compute Summary Statistics on a Spark DataFrame</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <p>Spark provides <code>.summary()</code> for descriptive statistics and <code>dbutils.data.summarize()</code> in Databricks for a richer visual profile.</p>
+        <pre><span class="cm"># Method 1: .describe() — count, mean, std, min, max</span>
+df.<span class="fn">describe</span>(<span class="st">"age"</span>, <span class="st">"monthly_spend"</span>, <span class="st">"tenure_days"</span>).<span class="fn">show</span>()
+
+<span class="cm"># Method 2: .summary() — adds 25%, 50%, 75% percentiles</span>
+df.<span class="fn">summary</span>().<span class="fn">show</span>()
+<span class="cm"># Returns: count, mean, stddev, min, 25%, 50%, 75%, max</span>
+
+<span class="cm"># Method 3: Databricks profiler (Databricks only)</span>
+dbutils.data.<span class="fn">summarize</span>(df)
+<span class="cm"># Visual histograms, null counts, top values for each column</span>
+
+<span class="cm"># Specific aggregation</span>
+<span class="kw">from</span> pyspark.sql <span class="kw">import</span> functions <span class="kw">as</span> F
+df.<span class="fn">select</span>(
+    F.<span class="fn">mean</span>(<span class="st">"monthly_spend"</span>).<span class="fn">alias</span>(<span class="st">"mean"</span>),
+    F.<span class="fn">stddev</span>(<span class="st">"monthly_spend"</span>).<span class="fn">alias</span>(<span class="st">"stddev"</span>),
+    F.<span class="fn">percentile_approx</span>(<span class="st">"monthly_spend"</span>, [<span class="nm">0.25</span>, <span class="nm">0.75</span>]).<span class="fn">alias</span>(<span class="st">"iqr_bounds"</span>)
+).<span class="fn">show</span>()</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.2 Outlier Removal -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">2.2</span>
+      <span class="topic-title">Remove Outliers — Standard Deviation & IQR Methods</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Standard Deviation Method (Z-score based)</div>
+        <pre><span class="kw">from</span> pyspark.sql <span class="kw">import</span> functions <span class="kw">as</span> F
+
+stats = df.<span class="fn">select</span>(
+    F.<span class="fn">mean</span>(<span class="st">"monthly_spend"</span>).<span class="fn">alias</span>(<span class="st">"mean"</span>),
+    F.<span class="fn">stddev</span>(<span class="st">"monthly_spend"</span>).<span class="fn">alias</span>(<span class="st">"std"</span>)
+).<span class="fn">collect</span>()[<span class="nm">0</span>]
+
+mean_val = stats[<span class="st">"mean"</span>]
+std_val  = stats[<span class="st">"std"</span>]
+
+<span class="cm"># Keep rows within ±3 standard deviations</span>
+df_clean = df.<span class="fn">filter</span>(
+    (F.<span class="fn">col</span>(<span class="st">"monthly_spend"</span>) >= mean_val - <span class="nm">3</span> * std_val) &
+    (F.<span class="fn">col</span>(<span class="st">"monthly_spend"</span>) <= mean_val + <span class="nm">3</span> * std_val)
+)</pre>
+      </div>
+      <div class="explain-block">
+        <div class="block-label">IQR Method (Tukey Fences)</div>
+        <pre>quantiles = df.<span class="fn">approxQuantile</span>(<span class="st">"monthly_spend"</span>, [<span class="nm">0.25</span>, <span class="nm">0.75</span>], <span class="nm">0.01</span>)
+Q1, Q3 = quantiles[<span class="nm">0</span>], quantiles[<span class="nm">1</span>]
+IQR = Q3 - Q1
+
+lower_bound = Q1 - <span class="nm">1.5</span> * IQR
+upper_bound = Q3 + <span class="nm">1.5</span> * IQR
+
+df_clean = df.<span class="fn">filter</span>(
+    (F.<span class="fn">col</span>(<span class="st">"monthly_spend"</span>).<span class="fn">between</span>(lower_bound, upper_bound))
+)</pre>
+        <div class="callout-yellow callout"><strong>When to use which?</strong> Use <strong>std dev</strong> for normally distributed data. Use <strong>IQR</strong> for skewed data (like spend, salary, claim amounts) — it's more robust to extreme values.</div>
+      </div>
+      <div class="problem-block">
+        <div class="block-label">Problem & Solution</div>
+        <p><strong>Problem:</strong> Your churn model's RMSE spikes after retraining. Investigation shows some customers have monthly_spend of $99,999 (data entry error). IQR upper fence is $850. Filtering above $850 removes 0.1% of rows and reduces RMSE from 420 to 310.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.3 Missing Values -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">2.5–2.6</span>
+      <span class="topic-title">Imputing Missing Values — Mean, Median, Mode</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Comparison</div>
+        <table>
+          <tr><th>Strategy</th><th>Best For</th><th>Weakness</th></tr>
+          <tr><td>Mean</td><td>Normally distributed, no outliers</td><td>Sensitive to outliers — one extreme value pulls it far</td></tr>
+          <tr><td>Median</td><td>Skewed distributions, has outliers</td><td>Ignores magnitude of values</td></tr>
+          <tr><td>Mode</td><td>Categorical columns</td><td>Meaningless for continuous uniform distributions</td></tr>
+        </table>
+      </div>
+      <div class="explain-block">
+        <div class="block-label">Code</div>
+        <pre><span class="kw">from</span> pyspark.ml.feature <span class="kw">import</span> Imputer
+
+<span class="cm"># Impute with mean or median (numeric only)</span>
+imputer = <span class="fn">Imputer</span>(
+    inputCols=[<span class="st">"age"</span>, <span class="st">"monthly_spend"</span>],
+    outputCols=[<span class="st">"age_imputed"</span>, <span class="st">"monthly_spend_imputed"</span>],
+    strategy=<span class="st">"median"</span>   <span class="cm"># or "mean"</span>
+)
+df_imputed = imputer.<span class="fn">fit</span>(df).<span class="fn">transform</span>(df)
+
+<span class="cm"># Mode imputation (manual for Spark)</span>
+mode_val = df.<span class="fn">groupBy</span>(<span class="st">"plan_type"</span>).<span class="fn">count</span>()\
+             .<span class="fn">orderBy</span>(F.<span class="fn">desc</span>(<span class="st">"count"</span>)).<span class="fn">first</span>()[<span class="st">"plan_type"</span>]
+df = df.<span class="fn">fillna</span>({<span class="st">"plan_type"</span>: mode_val})</pre>
+      </div>
+      <div class="problem-block">
+        <div class="block-label">Exam Tip</div>
+        <p><strong>Scenario:</strong> "income" has nulls and is right-skewed (a few billionaires). → Use <strong>median</strong>. "age" is normally distributed with a few nulls. → Use <strong>mean</strong>. "region" (categorical) has nulls. → Use <strong>mode</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2.4 One-Hot Encoding -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">2.7–2.8</span>
+      <span class="topic-title">One-Hot Encoding — When to Use, When NOT to Use</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <p>OHE converts a categorical column (e.g., <code>color: [red, blue, green]</code>) into binary columns (<code>is_red, is_blue, is_green</code>). Required for algorithms that can't handle strings.</p>
+        <pre><span class="kw">from</span> pyspark.ml.feature <span class="kw">import</span> StringIndexer, OneHotEncoder
+<span class="kw">from</span> pyspark.ml <span class="kw">import</span> Pipeline
+
+indexer = <span class="fn">StringIndexer</span>(inputCol=<span class="st">"plan_type"</span>, outputCol=<span class="st">"plan_idx"</span>)
+encoder = <span class="fn">OneHotEncoder</span>(inputCol=<span class="st">"plan_idx"</span>, outputCol=<span class="st">"plan_ohe"</span>)
+
+pipeline = <span class="fn">Pipeline</span>(stages=[indexer, encoder])
+df_encoded = pipeline.<span class="fn">fit</span>(df).<span class="fn">transform</span>(df)</pre>
+        <table>
+          <tr><th>✅ USE OHE</th><th>❌ DON'T USE OHE</th></tr>
+          <tr><td>Logistic Regression, Linear/Ridge models (require numeric input)</td><td>Tree-based models (LightGBM, XGBoost, Random Forest) — handle categoricals natively</td></tr>
+          <tr><td>Neural Networks (embedding alternatives exist)</td><td>High-cardinality features (city names with 10k+ values) — causes curse of dimensionality</td></tr>
+          <tr><td>Low cardinality (&lt;20 categories)</td><td>Ordinal features (education: HS &lt; Bachelor &lt; Master) — OHE loses order; use ordinal encoding</td></tr>
+          <tr><td>SVM, KNN</td><td>NLP text features — use TF-IDF or embeddings instead</td></tr>
+        </table>
+      </div>
+      <div class="callout"><strong>Curse of dimensionality:</strong> OHE on "city" with 5,000 unique values = 5,000 sparse columns. Most are 0. Models struggle to find signal. Use target encoding or embedding instead.</div>
+    </div>
+  </div>
+
+  <!-- 2.5 Log Transformation -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">2.9</span>
+      <span class="topic-title">Log Scale Transformation — When Is It Appropriate?</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <div class="keypoints">
+          <div class="keypoint">Data is <strong>right-skewed</strong> with a long tail (income, house prices, insurance claims, transaction amounts)</div>
+          <div class="keypoint">Target variable spans <strong>multiple orders of magnitude</strong> (revenue from $10 to $10M)</div>
+          <div class="keypoint">When you need <strong>multiplicative relationships</strong> to become additive (compound growth models)</div>
+          <div class="keypoint">Feature values are <strong>always positive</strong> (log is undefined for ≤ 0)</div>
+        </div>
+        <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> pyspark.sql <span class="kw">import</span> functions <span class="kw">as</span> F
+
+<span class="cm"># log1p handles zero values: log(1 + x)</span>
+df = df.<span class="fn">withColumn</span>(<span class="st">"log_spend"</span>, F.<span class="fn">log1p</span>(F.<span class="fn">col</span>(<span class="st">"monthly_spend"</span>)))
+
+<span class="cm"># When predicting, remember to exponentiate back!</span>
+df = df.<span class="fn">withColumn</span>(<span class="st">"predicted_spend"</span>, F.<span class="fn">expm1</span>(F.<span class="fn">col</span>(<span class="st">"log_pred"</span>)))</pre>
+        <div class="callout-yellow callout"><strong>Critical exam point:</strong> If you train on log(y) and compute RMSE on log scale, it doesn't tell you the error in original dollars. Always <code>expm1(prediction)</code> before computing RMSE/MAE when interpreting results in business terms.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- END SECTION 2 -->
+
+<!-- ===================== SECTION 3 ===================== -->
+<div id="s3" class="section-panel">
+  <div class="section-title">Section 3: Model Development</div>
+  <div class="section-subtitle">Algorithm selection, Hyperopt, Cross-validation, Metrics, Bias-Variance</div>
+
+  <!-- 3.1 Algorithm Selection -->
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">3.1</span>
+      <span class="topic-title">Algorithm Selection — Right Algorithm for the Scenario</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Selection Framework</div>
+        <table>
+          <tr><th>Problem Type</th><th>Best Algorithms</th><th>When to use</th></tr>
+          <tr><td>Binary Classification</td><td>Logistic Regression, LightGBM, XGBoost, Random Forest</td><td>Churn prediction, fraud detection, spam classification</td></tr>
+          <tr><td>Multi-class Classification</td><td>LightGBM, Softmax Regression, Neural Networks</td><td>Product category prediction, disease classification</td></tr>
+          <tr><td>Regression</td><td>Linear Regression, Gradient Boosted Trees, Random Forest</td><td>Price prediction, demand forecasting</td></tr>
+          <tr><td>Ranking / Recommendations</td><td>ALS (Collaborative Filtering), LambdaMART</td><td>Movie recommendations, product ranking</td></tr>
+          <tr><td>Clustering</td><td>K-Means, DBSCAN, Gaussian Mixture</td><td>Customer segmentation, anomaly detection</td></tr>
+          <tr><td>Imbalanced binary</td><td>LightGBM + scale_pos_weight, SMOTE + LogReg</td><td>Fraud (0.1% positive rate)</td></tr>
+          <tr><td>High-dim sparse text</td><td>Linear SVM, Naive Bayes, Transformer</td><td>Text classification</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.2 Data Imbalance -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">3.2</span>
+      <span class="topic-title">Mitigating Data Imbalance in Training Data</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Strategies</div>
+        <table>
+          <tr><th>Method</th><th>How</th><th>Pros/Cons</th></tr>
+          <tr><td>Oversampling (SMOTE)</td><td>Synthesise new minority class samples</td><td>+ Adds information; – Can overfit to synthetic points</td></tr>
+          <tr><td>Undersampling</td><td>Randomly remove majority class rows</td><td>+ Fast; – Loses real data</td></tr>
+          <tr><td>Class weights</td><td>Penalise misclassifying minority class more</td><td>+ No data change; works well for most tree models</td></tr>
+          <tr><td>Threshold tuning</td><td>Lower classification threshold from 0.5 to 0.2</td><td>+ Simple; – Trade precision for recall</td></tr>
+          <tr><td>Ensemble methods</td><td>BalancedRandomForest, EasyEnsemble</td><td>+ Built-in balancing; – Slower</td></tr>
+        </table>
+        <pre><span class="cm"># Class weights in Spark MLlib LogisticRegression</span>
+<span class="kw">from</span> pyspark.ml.classification <span class="kw">import</span> LogisticRegression
+
+lr = <span class="fn">LogisticRegression</span>(
+    featuresCol=<span class="st">"features"</span>,
+    labelCol=<span class="st">"churned"</span>,
+    weightCol=<span class="st">"class_weight"</span>   <span class="cm"># pre-compute weights column</span>
+)
+
+<span class="cm"># Compute weights: weight = total / (n_classes * class_count)</span>
+counts = df.<span class="fn">groupBy</span>(<span class="st">"churned"</span>).<span class="fn">count</span>().<span class="fn">collect</span>()
+total = df.<span class="fn">count</span>()
+weights = {row[<span class="st">"churned"</span>]: total / (<span class="nm">2</span> * row[<span class="st">"count"</span>]) <span class="kw">for</span> row <span class="kw">in</span> counts}
+df = df.<span class="fn">withColumn</span>(<span class="st">"class_weight"</span>, F.<span class="fn">when</span>(F.<span class="fn">col</span>(<span class="st">"churned"</span>)==<span class="nm">1</span>, weights[<span class="nm">1</span>]).<span class="fn">otherwise</span>(weights[<span class="nm">0</span>]))</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.3 Estimators vs Transformers -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">3.3</span>
+      <span class="topic-title">Estimators vs Transformers</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <table>
+          <tr><th></th><th>Transformer</th><th>Estimator</th></tr>
+          <tr><td>What it does</td><td>Has a .transform() method; applies a transformation</td><td>Has .fit() → returns a fitted Transformer (Model)</td></tr>
+          <tr><td>Learns from data?</td><td>No (or already fitted)</td><td>Yes — learns parameters from training data</td></tr>
+          <tr><td>Examples</td><td>Tokenizer, OneHotEncoderModel, StandardScalerModel, Binarizer</td><td>StandardScaler, StringIndexer, LogisticRegression, KMeans</td></tr>
+          <tr><td>In Pipeline</td><td>Used directly in stages</td><td>Pipeline calls .fit() internally on estimators</td></tr>
+        </table>
+        <div class="callout"><strong>Key:</strong> <code>StandardScaler</code> is an Estimator (learns mean/std from training data). <code>StandardScalerModel</code> (result of <code>.fit()</code>) is a Transformer. A Pipeline is itself an Estimator.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.4 Hyperopt -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">3.5–3.7</span>
+      <span class="topic-title">Hyperopt — fmin, Random/Grid/Bayesian Search, Parallelize</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Hyperopt with fmin (Bayesian Search)</div>
+        <pre><span class="kw">from</span> hyperopt <span class="kw">import</span> fmin, tpe, hp, Trials, STATUS_OK
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> GradientBoostingClassifier
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> cross_val_score
+<span class="kw">import</span> mlflow
+
+<span class="cm"># Define search space</span>
+search_space = {
+    <span class="st">"n_estimators"</span>: hp.<span class="fn">choice</span>(<span class="st">"n_estimators"</span>, [<span class="nm">100</span>, <span class="nm">200</span>, <span class="nm">300</span>]),
+    <span class="st">"max_depth"</span>:    hp.<span class="fn">randint</span>(<span class="st">"max_depth"</span>, <span class="nm">3</span>, <span class="nm">10</span>),
+    <span class="st">"learning_rate"</span>: hp.<span class="fn">loguniform</span>(<span class="st">"learning_rate"</span>, -<span class="nm">5</span>, <span class="nm">0</span>)  <span class="cm"># exp(-5) to exp(0)</span>
+}
+
+<span class="cm"># Objective function — returns loss (minimize)</span>
+<span class="kw">def</span> <span class="fn">objective</span>(params):
+    model = <span class="fn">GradientBoostingClassifier</span>(**params)
+    auc = <span class="fn">cross_val_score</span>(model, X_train, y_train, cv=<span class="nm">3</span>, scoring=<span class="st">"roc_auc"</span>).<span class="fn">mean</span>()
+    <span class="kw">with</span> mlflow.<span class="fn">start_run</span>(nested=<span class="kw">True</span>):
+        mlflow.<span class="fn">log_params</span>(params)
+        mlflow.<span class="fn">log_metric</span>(<span class="st">"val_auc"</span>, auc)
+    <span class="kw">return</span> {<span class="st">"loss"</span>: -auc, <span class="st">"status"</span>: STATUS_OK}
+
+<span class="cm"># Run Bayesian optimisation (tpe = Tree Parzen Estimator)</span>
+best_params = <span class="fn">fmin</span>(
+    fn=objective,
+    space=search_space,
+    algo=tpe.suggest,      <span class="cm"># Bayesian; use rand.suggest for random</span>
+    max_evals=<span class="nm">50</span>,
+    trials=<span class="fn">Trials</span>()
+)</pre>
+      </div>
+      <div class="explain-block">
+        <div class="block-label">Parallel Hyperopt with SparkTrials</div>
+        <pre><span class="kw">from</span> hyperopt <span class="kw">import</span> SparkTrials
+
+<span class="cm"># Each trial runs on a different Spark worker node</span>
+spark_trials = <span class="fn">SparkTrials</span>(parallelism=<span class="nm">4</span>)  <span class="cm"># 4 trials in parallel</span>
+
+best = <span class="fn">fmin</span>(
+    fn=objective,
+    space=search_space,
+    algo=tpe.suggest,
+    max_evals=<span class="nm">50</span>,
+    trials=spark_trials   <span class="cm"># ← Distributes across cluster</span>
+)</pre>
+        <div class="callout"><strong>SparkTrials vs Trials:</strong> Use <code>SparkTrials</code> when the objective function is a single-node model (sklearn/XGBoost). Use regular <code>Trials</code> when training is already distributed (Spark MLlib) — you can't nest distributed jobs.</div>
+      </div>
+      <div class="explain-block">
+        <div class="block-label">Grid vs Random vs Bayesian</div>
+        <table>
+          <tr><th>Method</th><th>How</th><th>Best For</th><th>Downside</th></tr>
+          <tr><td>Grid Search</td><td>Exhaustive combinations</td><td>Small, known search space</td><td>Explodes with dimensions</td></tr>
+          <tr><td>Random Search</td><td>Random samples from distributions</td><td>Large space, budget constrained</td><td>May miss good regions</td></tr>
+          <tr><td>Bayesian (TPE)</td><td>Learns from past trials to pick next</td><td>Expensive objective, large space</td><td>Harder to parallelise</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.5 Cross Validation -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">3.8–3.10</span>
+      <span class="topic-title">Cross-Validation — Benefits, Implementation, Model Count</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">CV vs Train-Val Split</div>
+        <table>
+          <tr><th></th><th>Train-Validation Split</th><th>K-Fold Cross-Validation</th></tr>
+          <tr><td>Data used for val</td><td>Fixed 20% — specific partition matters</td><td>Entire dataset — each point is validated once</td></tr>
+          <tr><td>Variance of estimate</td><td>High — depends on random split</td><td>Low — averaged across k folds</td></tr>
+          <tr><td>Training cost</td><td>1 model trained</td><td>k models trained</td></tr>
+          <tr><td>Small datasets</td><td>Risky — validation set too small</td><td>✅ Better — maximises use of data</td></tr>
+          <tr><td>Large datasets</td><td>✅ Better — fast, sufficient val size</td><td>Expensive / overkill</td></tr>
+        </table>
+      </div>
+      <div class="explain-block">
+        <div class="block-label">Cross-Validation in Spark MLlib Pipeline</div>
+        <pre><span class="kw">from</span> pyspark.ml.tuning <span class="kw">import</span> CrossValidator, ParamGridBuilder
+<span class="kw">from</span> pyspark.ml.evaluation <span class="kw">import</span> BinaryClassificationEvaluator
+<span class="kw">from</span> pyspark.ml.classification <span class="kw">import</span> LogisticRegression
+
+lr = <span class="fn">LogisticRegression</span>(featuresCol=<span class="st">"features"</span>, labelCol=<span class="st">"label"</span>)
+
+param_grid = <span class="fn">ParamGridBuilder</span>()\
+    .<span class="fn">addGrid</span>(lr.regParam, [<span class="nm">0.01</span>, <span class="nm">0.1</span>, <span class="nm">1.0</span>])\
+    .<span class="fn">addGrid</span>(lr.maxIter, [<span class="nm">50</span>, <span class="nm">100</span>])\
+    .<span class="fn">build</span>()
+<span class="cm"># Grid has 3 × 2 = 6 parameter combinations</span>
+
+cv = <span class="fn">CrossValidator</span>(
+    estimator=lr,
+    estimatorParamMaps=param_grid,
+    evaluator=<span class="fn">BinaryClassificationEvaluator</span>(),
+    numFolds=<span class="nm">5</span>,   <span class="cm"># 5-fold CV</span>
+    parallelism=<span class="nm">4</span>
+)
+
+cv_model = cv.<span class="fn">fit</span>(train_df)
+<span class="cm"># Total models trained = 6 param combos × 5 folds = 30 models</span></pre>
+        <div class="callout-yellow callout"><strong>Exam formula:</strong> Total models = (number of param grid combinations) × (numFolds). With 3 values for A, 2 for B, 5-fold CV → 3 × 2 × 5 = <strong>30 models</strong>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.6 Metrics -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">3.11–3.14</span>
+      <span class="topic-title">Classification & Regression Metrics — Formulas and Scenarios</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Classification Metrics</div>
+        <table>
+          <tr><th>Metric</th><th>Formula / Range</th><th>Best Use Case</th></tr>
+          <tr><td>Accuracy</td><td>(TP+TN)/(Total) — [0,1]</td><td>Balanced classes only</td></tr>
+          <tr><td>Precision</td><td>TP/(TP+FP)</td><td>When FP is costly (spam filter — don't mark ham as spam)</td></tr>
+          <tr><td>Recall</td><td>TP/(TP+FN)</td><td>When FN is costly (cancer screening — don't miss positives)</td></tr>
+          <tr><td>F1 Score</td><td>2×(P×R)/(P+R)</td><td>Imbalanced classes, need balance of P and R</td></tr>
+          <tr><td>ROC-AUC</td><td>Area under ROC curve [0,1]</td><td>Threshold-independent; overall discriminative ability</td></tr>
+          <tr><td>Log Loss</td><td>-Σ(y·log(p)+(1-y)·log(1-p))</td><td>When probability calibration matters (betting, risk scoring)</td></tr>
+        </table>
+      </div>
+      <div class="explain-block">
+        <div class="block-label">Regression Metrics</div>
+        <table>
+          <tr><th>Metric</th><th>Formula</th><th>Best Use Case</th></tr>
+          <tr><td>RMSE</td><td>√(Σ(y-ŷ)²/n)</td><td>Large errors penalised more; same units as target</td></tr>
+          <tr><td>MAE</td><td>Σ|y-ŷ|/n</td><td>Robust to outliers; easy to interpret</td></tr>
+          <tr><td>R²</td><td>1 - SSres/SStot [0,1]</td><td>Proportion of variance explained; compare models on same target</td></tr>
+          <tr><td>MAPE</td><td>Σ|y-ŷ|/|y| × 100%</td><td>Scale-independent; percentage error</td></tr>
+        </table>
+        <div class="callout-yellow callout"><strong>Log-transformed target:</strong> If you trained on log(price), predictions are in log scale. Before computing RMSE: <code>pred_actual = np.expm1(log_pred)</code>. RMSE on log scale ≠ RMSE in dollars.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.7 Bias-Variance -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">3.15</span>
+      <span class="topic-title">Bias-Variance Tradeoff & Model Complexity</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Explanation</div>
+        <div class="keypoints">
+          <div class="keypoint"><strong>High Bias (Underfitting):</strong> Model too simple — misses patterns in training data. Train error HIGH, Val error HIGH. Fix: increase complexity (more features, deeper tree, more epochs).</div>
+          <div class="keypoint"><strong>High Variance (Overfitting):</strong> Model too complex — memorises training data, can't generalise. Train error LOW, Val error HIGH (large gap). Fix: regularisation (L1/L2), dropout, more data, reduce features.</div>
+          <div class="keypoint"><strong>Sweet spot:</strong> Model complex enough to capture signal, regularised enough to not capture noise. Use validation curve or learning curve to diagnose.</div>
+        </div>
+        <table>
+          <tr><th>Symptom</th><th>Diagnosis</th><th>Remedy</th></tr>
+          <tr><td>Train AUC=0.95, Val AUC=0.65</td><td>Overfitting (high variance)</td><td>Add regularisation, reduce max_depth, get more data</td></tr>
+          <tr><td>Train AUC=0.60, Val AUC=0.59</td><td>Underfitting (high bias)</td><td>More features, higher n_estimators, reduce regularisation</td></tr>
+          <tr><td>Train AUC=0.88, Val AUC=0.86</td><td>Good fit ✅</td><td>Deploy with confidence</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- END SECTION 3 -->
+
+<!-- ===================== SECTION 4 ===================== -->
+<div id="s4" class="section-panel">
+  <div class="section-title">Section 4: Model Deployment</div>
+  <div class="section-subtitle">Batch, Real-time, Streaming Inference — Endpoints, Delta Live Tables, Traffic Splitting</div>
+
+  <!-- 4.1 Serving Approaches -->
+  <div class="topic-card open">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">4.1</span>
+      <span class="topic-title">Batch vs Real-time vs Streaming Inference — Differences & Advantages</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Comparison</div>
+        <table>
+          <tr><th>Dimension</th><th>Batch Inference</th><th>Streaming Inference</th><th>Real-time (Online) Inference</th></tr>
+          <tr><td>Latency</td><td>Minutes to hours</td><td>Seconds to minutes</td><td>Milliseconds (&lt;100ms)</td></tr>
+          <tr><td>Trigger</td><td>Scheduled (cron)</td><td>New event/micro-batch</td><td>HTTP request (per-prediction)</td></tr>
+          <tr><td>Infrastructure</td><td>Spark job / Databricks Job</td><td>Spark Structured Streaming / DLT</td><td>REST API endpoint (Model Serving)</td></tr>
+          <tr><td>Throughput</td><td>Very high (millions of rows)</td><td>High (continuous)</td><td>Low-medium (thousands/sec)</td></tr>
+          <tr><td>Use case</td><td>Nightly churn scores, risk scoring for all customers</td><td>Fraud detection on transaction stream</td><td>Recommendation at click-time, pricing API</td></tr>
+          <tr><td>Cost model</td><td>Compute only when running</td><td>Continuous compute</td><td>Always-on compute (but auto-scales)</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.2 Deploy to endpoint -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">4.2</span>
+      <span class="topic-title">Deploy a Custom Model to a Model Serving Endpoint</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Custom Python Model with mlflow.pyfunc</div>
+        <pre><span class="kw">import</span> mlflow
+<span class="kw">import</span> mlflow.pyfunc
+
+<span class="cm"># Define a custom model class</span>
+<span class="kw">class</span> <span class="fn">ChurnPredictor</span>(mlflow.pyfunc.PythonModel):
+    <span class="kw">def</span> <span class="fn">load_context</span>(self, context):
+        <span class="kw">import</span> joblib
+        self.model = joblib.<span class="fn">load</span>(context.artifacts[<span class="st">"model_path"</span>])
+        self.threshold = <span class="nm">0.35</span>   <span class="cm"># custom threshold</span>
+
+    <span class="kw">def</span> <span class="fn">predict</span>(self, context, model_input):
+        proba = self.model.<span class="fn">predict_proba</span>(model_input)[:, <span class="nm">1</span>]
+        <span class="kw">return</span> (proba >= self.threshold).<span class="fn">astype</span>(int)
+
+<span class="cm"># Log the custom model</span>
+<span class="kw">with</span> mlflow.<span class="fn">start_run</span>():
+    mlflow.pyfunc.<span class="fn">log_model</span>(
+        artifact_path=<span class="st">"churn_custom"</span>,
+        python_model=<span class="fn">ChurnPredictor</span>(),
+        artifacts={<span class="st">"model_path"</span>: <span class="st">"model.pkl"</span>},
+        registered_model_name=<span class="st">"prod_catalog.ml.churn_endpoint_model"</span>
+    )</pre>
+      </div>
+      <div class="explain-block">
+        <div class="block-label">Deploy via Databricks REST API</div>
+        <pre><span class="kw">import</span> requests
+
+endpoint_config = {
+    <span class="st">"name"</span>: <span class="st">"churn-realtime-endpoint"</span>,
+    <span class="st">"config"</span>: {
+        <span class="st">"served_models"</span>: [{
+            <span class="st">"model_name"</span>: <span class="st">"prod_catalog.ml.churn_endpoint_model"</span>,
+            <span class="st">"model_version"</span>: <span class="st">"3"</span>,
+            <span class="st">"workload_size"</span>: <span class="st">"Small"</span>,   <span class="cm"># Small / Medium / Large</span>
+            <span class="st">"scale_to_zero_enabled"</span>: <span class="kw">True</span>
+        }]
+    }
+}
+
+response = requests.<span class="fn">post</span>(
+    url=<span class="st">"https://&lt;workspace&gt;.azuredatabricks.net/api/2.0/serving-endpoints"</span>,
+    headers={<span class="st">"Authorization"</span>: <span class="fn">f</span><span class="st">"Bearer {token}"</span>},
+    json=endpoint_config
+)</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.3 Batch Inference with Pandas -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">4.3</span>
+      <span class="topic-title">Batch Inference with Pandas / Pandas UDF</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Batch Inference: pandas_udf (scalable)</div>
+        <pre><span class="kw">import</span> mlflow
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> pyspark.sql.functions <span class="kw">import</span> pandas_udf, PandasUDFType
+
+<span class="cm"># Load model ONCE per executor (broadcast)</span>
+model_uri = <span class="st">"models:/prod_catalog.ml.churn_model@champion"</span>
+model = mlflow.pyfunc.<span class="fn">load_model</span>(model_uri)
+
+<span class="cm"># Apply to Spark DataFrame via pandas UDF</span>
+<span class="kw">@pandas_udf</span>(<span class="st">"double"</span>)
+<span class="kw">def</span> <span class="fn">predict_churn</span>(features_batch: pd.DataFrame) -> pd.Series:
+    <span class="kw">return</span> pd.<span class="fn">Series</span>(model.<span class="fn">predict</span>(features_batch))
+
+<span class="cm"># Score entire table at scale</span>
+predictions = spark_df.<span class="fn">withColumn</span>(
+    <span class="st">"churn_prediction"</span>,
+    <span class="fn">predict_churn</span>(*feature_cols)
+)
+predictions.<span class="fn">write</span>.<span class="fn">format</span>(<span class="st">"delta"</span>).<span class="fn">mode</span>(<span class="st">"overwrite"</span>)\
+           .<span class="fn">saveAsTable</span>(<span class="st">"prod_catalog.results.churn_scores"</span>)</pre>
+        <div class="callout-green callout"><strong>mlflow.pyfunc.spark_udf:</strong> Databricks provides <code>mlflow.pyfunc.spark_udf(spark, model_uri)</code> as a shortcut that creates the pandas UDF automatically — simpler for registered models.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.4 Streaming with DLT -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">4.4</span>
+      <span class="topic-title">Streaming Inference with Delta Live Tables (DLT)</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">How DLT Streaming Inference Works</div>
+        <div class="keypoints">
+          <div class="keypoint">DLT pipeline reads from a streaming source (Kafka, Auto Loader from ADLS, Kinesis)</div>
+          <div class="keypoint">Applies model inference via a <code>pandas_udf</code> or <code>mlflow.pyfunc.spark_udf</code> within a DLT LIVE table definition</div>
+          <div class="keypoint">Output is written incrementally to a Delta Lake table (downstream consumers query the results table)</div>
+          <div class="keypoint">DLT handles checkpointing, fault tolerance, and data quality expectations automatically</div>
+        </div>
+        <pre><span class="kw">import</span> dlt
+<span class="kw">import</span> mlflow
+
+<span class="cm"># Load model as Spark UDF</span>
+predict_udf = mlflow.pyfunc.<span class="fn">spark_udf</span>(
+    spark, 
+    model_uri=<span class="st">"models:/prod_catalog.ml.fraud_model@champion"</span>,
+    result_type=<span class="st">"double"</span>
+)
+
+<span class="kw">@dlt</span>.<span class="fn">table</span>(name=<span class="st">"fraud_scores_stream"</span>)
+<span class="kw">def</span> <span class="fn">scored_transactions</span>():
+    <span class="kw">return</span> (
+        dlt.<span class="fn">read_stream</span>(<span class="st">"raw_transactions"</span>)   <span class="cm"># streaming source table</span>
+           .<span class="fn">withColumn</span>(<span class="st">"fraud_score"</span>, predict_udf(<span class="st">"amount"</span>, <span class="st">"merchant_id"</span>, <span class="st">"hour_of_day"</span>))
+    )</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4.5 Real-time + Traffic Splitting -->
+  <div class="topic-card">
+    <div class="topic-header" onclick="toggleCard(this)">
+      <span class="topic-number">4.5–4.6</span>
+      <span class="topic-title">Real-time Inference + A/B Traffic Splitting</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="topic-body">
+      <div class="explain-block">
+        <div class="block-label">Query a Real-time Endpoint</div>
+        <pre><span class="kw">import</span> requests
+<span class="kw">import</span> json
+
+url = <span class="st">"https://&lt;workspace&gt;.azuredatabricks.net/serving-endpoints/churn-endpoint/invocations"</span>
+headers = {
+    <span class="st">"Authorization"</span>: <span class="fn">f</span><span class="st">"Bearer {DATABRICKS_TOKEN}"</span>,
+    <span class="st">"Content-Type"</span>: <span class="st">"application/json"</span>
+}
+payload = {
+    <span class="st">"dataframe_records"</span>: [
+        {<span class="st">"tenure_days"</span>: <span class="nm">180</span>, <span class="st">"monthly_spend"</span>: <span class="nm">45.0</span>, <span class="st">"support_tickets"</span>: <span class="nm">3</span>}
+    ]
+}
+response = requests.<span class="fn">post</span>(url, headers=headers, json=payload)
+<span class="fn">print</span>(response.<span class="fn">json</span>())  <span class="cm"># {"predictions": [0.73]}</span></pre>
+      </div>
+
+      <div class="explain-block">
+        <div class="block-label">A/B Traffic Splitting — Champion/Challenger</div>
+        <pre><span class="cm"># Configure endpoint to split traffic 90/10 between champion and challenger</span>
+endpoint_config = {
+    <span class="st">"name"</span>: <span class="st">"churn-endpoint"</span>,
+    <span class="st">"config"</span>: {
+        <span class="st">"served_models"</span>: [
+            {
+                <span class="st">"model_name"</span>: <span class="st">"prod_catalog.ml.churn_model"</span>,
+                <span class="st">"model_version"</span>: <span class="st">"2"</span>,  <span class="cm"># Champion</span>
+                <span class="st">"workload_size"</span>: <span class="st">"Small"</span>,
+                <span class="st">"traffic_percentage"</span>: <span class="nm">90</span>
+            },
+            {
+                <span class="st">"model_name"</span>: <span class="st">"prod_catalog.ml.churn_model"</span>,
+                <span class="st">"model_version"</span>: <span class="st">"3"</span>,  <span class="cm"># Challenger (new version)</span>
+                <span class="st">"workload_size"</span>: <span class="st">"Small"</span>,
+                <span class="st">"traffic_percentage"</span>: <span class="nm">10</span>
+            }
+        ]
+    }
+}
+<span class="cm"># After observing v3 performs better: shift traffic to 100% → v3 becomes champion</span></pre>
+        <div class="callout"><strong>Why split traffic?</strong> Safely validate a new model on real production traffic without full rollout risk. Monitor challenger's latency, error rate, and business metrics (conversion, click-through) independently before promoting.</div>
+      </div>
+
+      <div class="scenario-block">
+        <div class="block-label">End-to-End Scenario</div>
+        <p><strong>Scenario:</strong> Humana's Call Simulator model (v2) is serving 100% of traffic. A new model (v3) was trained with 3 more features from the Feature Store. Steps: (1) Register v3 with alias "challenger". (2) Deploy endpoint with 90/10 split. (3) Monitor for 7 days — v3 shows 4% better AUC, same latency. (4) Set v3 alias to "champion", update traffic to 100%, archive v2. (5) Serving code still references <code>@champion</code> alias — zero code changes needed.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- END SECTION 4 -->
+
+</div><!-- /content -->
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+</script>
+</body>
+</html>
